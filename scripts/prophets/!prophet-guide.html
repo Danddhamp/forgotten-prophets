@@ -335,7 +335,7 @@
         </span>
 </div>
 <div class="prophet" data-role="apostle first-presidency">
-        <a href="amasa-m-lyman.html"><img alt="Amasa M. Lyman" src="../../media/images/prophets/amasa-m-lyman/amasa-lyman-1813-1877.jpg" title="Amasa M. Lyman"></a>
+        <a href="amasa-m-lyman.html"><img alt="Amasa M. Lyman" src="../../media/images/prophets/amasa-m-lyman/amasa-m-lyman-photo.jpg" title="Amasa M. Lyman"></a>
         <span>
         Amasa M. Lyman
         <br>
@@ -406,9 +406,9 @@
 </div>
         <h2 id="1850">1850</h2>
 <div class="prophet" data-role="apostle first-presidency">
-        <a href="jebediah-m-grant.html"><img alt="Jebediah M. Grant" src="../../media/images/prophets/jebediah-m-grant/filler-image.gif" title="Jebediah M. Grant"></a>
+        <a href="jebediah-m-grant.html"><img alt="Jedediah M. Grant" src="../../media/images/prophets/jebediah-m-grant/jedediah-grant-contributor-april1883 (2).jpg" title="Jedediah M. Grant"></a>
         <span>
-        Jebediah M. Grant
+        Jedediah M. Grant
         <br>
         Ordained 2nd Counselor:
         <br>
@@ -1190,13 +1190,23 @@
         </span>
 </div>
         <h2 id="2000s">2000s</h2>
-        <p>None Yet</p>
-<p><a href="../bonus/seventies.html">BONUS</a></p>
+        <p id="noneYet">None Yet</p>
+<p><a href="../bonus/seventies.html">BONUS (Seventies)</a></p>
+<p><a href="../bonus/bishops.html">BONUS (Presiding Bishops)</a></p>
 <script>
 function filterProphets() {
 
-    const selected = [...document.querySelectorAll('input[type="checkbox"]:checked')]
-        .map(box => box.value);
+    const allBoxes = [...document.querySelectorAll('#filters input[type="checkbox"]')];
+    const selected = allBoxes.filter(box => box.checked).map(box => box.value);
+
+    // Hide year headings (and the "None Yet" note) whenever a filter is active,
+    // the same way searching hides them. Show them again when every box is checked.
+    const filtering = selected.length < allBoxes.length;
+    document.querySelectorAll("h2").forEach(year => {
+        year.style.display = filtering ? "none" : "block";
+    });
+    const noneYet = document.getElementById("noneYet");
+    if (noneYet) noneYet.style.display = filtering ? "none" : "block";
 
     document.querySelectorAll('.prophet').forEach(prophet => {
 
