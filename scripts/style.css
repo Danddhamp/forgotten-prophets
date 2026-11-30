@@ -70,7 +70,7 @@ th a, td a { color: #7ab8f5; }
 .jod                { --accent: #FFD700; }
 .e-journal            { --accent: #92eaf0; }
 .hymn               { --accent: #7851A9; }
-.book               { --accent: #a9c4e8; }
+.book               { --accent: #8b65f5; }
 .the-seer           { --accent: #a322df; }
 .frontier-guardian  { --accent: #4a86c7; }
 .the-contributer    { --accent: #3f6fa8; }
@@ -81,7 +81,8 @@ th a, td a { color: #7ab8f5; }
 .chc                { --accent: #8497b3; }
 .misc               { --accent: #4c78b5; }
 .gcldsorg           { --accent: #5fa0d6; }
-.byu-speeches       { --accent: #94b6e3; }
+.byu-speeches       { --accent: #ffffff; }
+.byu-speeches       a { --accent: #0c00f8; }
 .first-presidency   { --accent: #6c9bd6; }
 .otherprophet       { --accent: #7aa3c9; }
 .epistle-background { --accent: #5689bd; }
