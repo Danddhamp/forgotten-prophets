@@ -21,37 +21,66 @@
                 height: 250px;
                 object-fit: cover;
             }
+            /* Controls */
+            #filters { margin: 10px auto; text-align: center; }
+            #filters summary {
+                display: block;
+                list-style: none;
+                text-align: center;
+                cursor: pointer;
+                font-weight: bold;
+                padding: 4px 0;
+            }
+            #filters summary::-webkit-details-marker { display: none; }
+            #filters summary::before { content: "\25B8  "; }
+            #filters[open] summary::before { content: "\25BE  "; }
+            .filter-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
+            .filter-chips label {
+                display: inline-block;
+                padding: 8px 14px;
+                border: 1px solid currentColor;
+                border-radius: 999px;
+                cursor: pointer;
+                user-select: none;
+                opacity: 0.6;
+            }
+            .filter-chips label:has(input:checked) {
+                opacity: 1;
+                background: rgba(128, 128, 128, 0.25);
+                font-weight: bold;
+            }
+            .filter-chips input { position: absolute; opacity: 0; pointer-events: none; }
+            .filter-chips label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+            .filter-actions button { margin: 0 3px; padding: 6px 12px; cursor: pointer; }
+            #viewOptions { margin: 10px 0; text-align: center; }
+            #viewOptions label { cursor: pointer; }
+            #resultCount { margin: 6px 0; text-align: center; font-size: 0.9em; opacity: 0.8; }
         </style>
     </head>
     <body>
         <h1>The Prophets</h1>
         <a href="../../index.html">Home</a>
         <br><br>
-        <input type="text" id="searchBar" placeholder="Search prophets..." autocomplete="off" onkeyup="searchProphets()">
+        <input type="text" id="searchBar" placeholder="Search prophets..." autocomplete="off" oninput="updateView()">
         <p id="noResults" style="display:none;"> No prophets found.</p>
-        <details id="filters">
-                <summary>Filters</summary>
-                <label>
-    <input type="checkbox" value="president" checked onchange="filterProphets()">
-    Presidents
-</label>
-<label>
-    <input type="checkbox" value="first-presidency" checked onchange="filterProphets()">
-    First-Presidency
-</label>
-<label>
-    <input type="checkbox" value="apostle" checked onchange="filterProphets()">
-    Apostles
-</label>
-<label>
-    <input type="checkbox" value="q12-president" checked onchange="filterProphets()">
-    President of the 12
-</label>
-<label>
-    <input type="checkbox" value="patriarch" checked onchange="filterProphets()">
-    Patriarchs
-</label>
+        <div id="viewOptions">
+            <label><input type="checkbox" id="hideYears" onchange="updateView()"> Hide years</label>
+        </div>
+        <details id="filters" open>
+            <summary>Filters <span id="filterCount"></span></summary>
+            <div class="filter-actions">
+                <button type="button" onclick="setAllFilters(true)">Select all</button>
+                <button type="button" onclick="setAllFilters(false)">Clear all</button>
+            </div>
+            <div class="filter-chips">
+                <label><input type="checkbox" value="president" checked onchange="updateView()"> Presidents</label>
+                <label><input type="checkbox" value="first-presidency" checked onchange="updateView()"> First Presidency</label>
+                <label><input type="checkbox" value="apostle" checked onchange="updateView()"> Apostles</label>
+                <label><input type="checkbox" value="q12-president" checked onchange="updateView()"> President of the 12</label>
+                <label><input type="checkbox" value="patriarch" checked onchange="updateView()"> Patriarchs</label>
+            </div>
         </details>
+        <p id="resultCount"></p>
 <br>
         <div class="prophet overlay-caption" data-role="first-presidency apostle">
         <a href="">
@@ -1194,61 +1223,48 @@
 <p><a href="../bonus/seventies.html">BONUS (Seventies)</a></p>
 <p><a href="../bonus/bishops.html">BONUS (Presiding Bishops)</a></p>
 <script>
-function filterProphets() {
+// One function decides what is visible, so search, filters and "Hide years" all work together.
+function updateView() {
+    const query = document.getElementById("searchBar").value.trim().toLowerCase();
+    const boxes = [...document.querySelectorAll('#filters input[type="checkbox"]')];
+    const selected = boxes.filter(box => box.checked).map(box => box.value);
+    const filtering = selected.length < boxes.length;
 
-    const allBoxes = [...document.querySelectorAll('#filters input[type="checkbox"]')];
-    const selected = allBoxes.filter(box => box.checked).map(box => box.value);
-
-    // Hide year headings (and the "None Yet" note) whenever a filter is active,
-    // the same way searching hides them. Show them again when every box is checked.
-    const filtering = selected.length < allBoxes.length;
+    // Years (and the "None Yet" note) are hidden only when "Hide years" is ticked.
+    const hideYears = document.getElementById("hideYears").checked;
     document.querySelectorAll("h2").forEach(year => {
-        year.style.display = filtering ? "none" : "block";
+        year.style.display = hideYears ? "none" : "block";
     });
     const noneYet = document.getElementById("noneYet");
-    if (noneYet) noneYet.style.display = filtering ? "none" : "block";
+    if (noneYet) noneYet.style.display = hideYears ? "none" : "block";
 
-    document.querySelectorAll('.prophet').forEach(prophet => {
-
-        const roles = prophet.dataset.role?.split(" ") || [];
-
-        const show = roles.some(role => selected.includes(role));
-
-        prophet.style.display = show ? "inline-block" : "none";
-    });
-}
-</script>
-<script>
-function searchProphets() {
-    const input = document.getElementById("searchBar").value.toLowerCase();
-    const prophets = document.querySelectorAll(".prophet");
-    const years = document.querySelectorAll("h2");
-
-    // Hide year headings while searching
-    years.forEach(year => {
-        year.style.display = input ? "none" : "block";
-    });
-
+    const prophets = [...document.querySelectorAll(".prophet")];
+    let shown = 0;
     prophets.forEach(prophet => {
-        const text = prophet.textContent.toLowerCase();
-
-        prophet.style.display = text.includes(input)
-            ? "inline-block"
-            : "none";
+        const roles = prophet.dataset.role?.split(" ") || [];
+        const matchesRole = roles.some(role => selected.includes(role));
+        const matchesText = prophet.textContent.toLowerCase().includes(query);
+        const show = matchesRole && matchesText;
+        prophet.style.display = show ? "inline-block" : "none";
+        if (show) shown++;
     });
 
-    const visible = [...prophets]
-        .some(prophet => prophet.style.display !== "none");
-
-    document.getElementById("noResults").style.display =
-        visible ? "none" : "block";
-
-    document.getElementById("filters").style.display =
-        visible ? "block" : "none";
-
-    document.getElementById("galleryLink").style.display =
-        visible ? "block" : "none";
+    document.getElementById("noResults").style.display = shown ? "none" : "block";
+    document.getElementById("resultCount").textContent =
+        (filtering || query) ? "Showing " + shown + " of " + prophets.length : "";
+    document.getElementById("filterCount").textContent =
+        filtering ? "(" + selected.length + " of " + boxes.length + " on)" : "";
 }
+
+function setAllFilters(checked) {
+    document.querySelectorAll('#filters input[type="checkbox"]')
+        .forEach(box => box.checked = checked);
+    updateView();
+}
+
+// Kept so any other page code calling the old names still works.
+function filterProphets() { updateView(); }
+function searchProphets() { updateView(); }
 </script>
 
     </body>
