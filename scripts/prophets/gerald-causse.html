@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+        <link rel="stylesheet" href="../style.css">
+        <base href="" target="_blank">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>
+            Gérald Caussé
+        </title>
+    </head>
+    <body class="prophet-page">
+
+        <!-- Previous / next prophet (target="_self" so they open in this tab despite <base target="_blank">). -->
+        <a class="page-arrow page-arrow-prev" href="patrick-kearon.html" target="_self" aria-label="Previous: Patrick Kearon" title="Previous: Patrick Kearon">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+
+        </a>
+
+        <a class="page-arrow page-arrow-next" href="clark-g-gilbert.html" target="_self" aria-label="Next: Clark G. Gilbert" title="Next: Clark G. Gilbert">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+
+        </a>
+
+
+        <nav class="top-links">
+            <a href="../../index.html">Home</a>
+            <a href="!prophet-guide.html">Reference Guide</a>
+        </nav>
+
+        <!-- Header: portrait, name, dates and offices -->
+        <header class="prophet-header">
+            <figure class="portrait">
+                <img src="../../media/images/prophets/gerald-causse/gerald-causse.jpg" alt="Gérald Caussé">
+                <figcaption>
+                    <span class="image-rights"></span>
+                </figcaption>
+            </figure>
+            <div class="prophet-intro">
+                <h1>Gérald Caussé</h1>
+                <p class="lifespan">1963-present</p>
+                <dl class="offices">
+                    <div>
+
+                        <dt>Quorum of the Twelve Apostles</dt>
+
+                        <dd>November 6, 2025</dd>
+
+                    </div>
+
+                </dl>
+            </div>
+        </header>
+
+        <!-- View tabs -->
+        <div class="view-tabs" role="tablist" aria-label="Page view">
+            <button type="button" role="tab" data-view="all" aria-selected="true">All</button>
+            <button type="button" role="tab" data-view="bio" aria-selected="false">Biography</button>
+            <button type="button" role="tab" data-view="teachings" aria-selected="false">Teachings</button>
+        </div>
+
+        <main class="page-layout" data-view="all">
+
+            <!-- Biography -->
+            <section class="biography-column" aria-label="Biography">
+                <h2>Biography</h2>
+                <div class="bio-text">
+                    <p></p>
+                </div>
+
+                <h3 class="sources-heading">Sources</h3>
+                <ul class="source-list">
+                    <li><a href=""></a></li>
+                </ul>
+            </section>
+
+            <!-- Teachings: heading, search and filters live here so they sit with the list.
+                 prophet-page.js fills .teachings-left and .teachings-right; the CSS
+                 flattens both into one chronological list. -->
+            <section class="teachings-left" aria-label="Teachings">
+                <h2 class="section-heading">Teachings</h2>
+
+                <div class="filters" id="filters">
+                    <input type="text" id="searchBar" placeholder="Search teachings...">
+
+                    <select id="callingFilter">
+                        <option value="all">All Callings</option>
+                        <option value="seventy">Of the Seventy</option>
+                        <option value="presiding-bishopric">Presiding Bishopric</option>
+                        <option value="apostle">Apostle in Q12</option>
+
+                    </select>
+
+                    <select id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="general-conference">General Conference</option>
+                        <option value="youtube-videos">YouTube Videos</option>
+                        <option value="book">Book</option>
+                    </select>
+                </div>
+                <p id="teachingCount"></p>
+
+                <!-- Tile (copy this block for each teaching)
+                <div class="teaching-tile gcldsorg" data-calling="apostle" data-type="conference-report">
+                    <h2 class="title"></h2>
+                    <div class="year"></div>
+                    <div class="calling">Apostle in Q12</div>
+                    <div class="sources">
+                        <a href=""></a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference ([Reference])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+                -->
+
+                <div class="teaching-tile gcldsorg" data-calling="seventy" data-type="general-conference">
+                    <h2 class="title">Even a Child Can Understand</h2>
+                    <div class="year">2008-O</div>
+                    <div class="calling">Of the Seventy</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2008/10/even-a-child-can-understand?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Oct, 2008)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">Ye Are No More Strangers</h2>
+                    <div class="year">2013-O</div>
+                    <div class="calling">First Counselor in the Presiding Bishopric</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2013/10/ye-are-no-more-strangers?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Oct, 2013)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">Is It Still Wonderful to You?</h2>
+                    <div class="year">2015-A</div>
+                    <div class="calling">First Counselor in the Presiding Bishopric</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2015/04/is-it-still-wonderful-to-you?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2015)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">Prepare the Way</h2>
+                    <div class="year">2017-A</div>
+                    <div class="calling">Presiding Bishop</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2017/04/prepare-the-way?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2017)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">It Is All about People</h2>
+                    <div class="year">2018-A</div>
+                    <div class="calling">Presiding Bishop</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2018/04/it-is-all-about-people?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2018)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">A Living Witness of the Living Christ</h2>
+                    <div class="year">2020-A</div>
+                    <div class="calling">Presiding Bishop</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2020/04/25causse?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2020)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">Our Earthly Stewardship</h2>
+                    <div class="year">2022-A</div>
+                    <div class="calling">Presiding Bishop</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2022/10/31causse?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2022)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="presiding-bishopric" data-type="general-conference">
+                    <h2 class="title">Compensating Blessings</h2>
+                    <div class="year">2025-A</div>
+                    <div class="calling">Presiding Bishop</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/44causse?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2025)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">My Testimony as an Apostle of Jesus Christ</h2>
+                    <div class="year">2025</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=mxyhAxrgvME">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Nov 2025 (Video Recording: [00:00:00-00:00:53])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Music and the Gospel of Jesus Christ</h2>
+                    <div class="year">2025</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=mwNjFH2NDwU">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Nov 2025 (Video Recording: [00:00:00-00:02:21])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">The Blessing of a Christ-Centered Relationship</h2>
+                    <div class="year">2025</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=qgsEAPlcMFU">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Nov 2025 (Video Recording: [00:00:00-00:01:28])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">My Favorite Christmas Nativity Scene</h2>
+                    <div class="year">2025</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=aDkCDb_zYPc">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Dec 2025 (Video Recording: [00:00:00-00:02:56])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Heaven is Open: 4 Tips for More Personal Revelation | Logan Institute Dedication</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=wt0iLQ9SeF8">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jan 2026 (Video Recording: [00:00:00-00:15:23])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Approach the Gospel with Awe and Wonder</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=f_Ct16-KTiI">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jan 2026 (Video Recording: [00:00:00-00:00:53])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Approach Spiritual Learning With Joy and Wonder</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=E5gJSweYPJE">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jan 2026 (Video Recording: [00:00:00-00:00:55])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Lessons from Chinese Checkers | Jesus Christ Provides a Path to Victory</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=FPAqpvxK6CY">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Feb 2026 (Video Recording: [00:00:00-00:01:55])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Called to Love and Serve God's Children</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=1QKw3XmtaM0">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Mar 2026 (Video Recording: [00:00:00-00:15:23])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">An Unforgettable Moment with the Paris Missionaries</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=rna8TItzx4w">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Mar 2026 (Video Recording: [00:00:00-00:01:11])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Take Up His Cross: How Serving Others Brings Us Closer to Jesus Christ</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=0SLfbCm94JA">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Mar 2026 (Video Recording: [00:00:00-00:01:58])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">"Long Ago, Within a Garden" | The Story Behind a New Easter Hymn</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=uRQSwU6qxww">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Mar 2026 (Video Recording: [00:00:00-00:03:00])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="apostle" data-type="general-conference">
+                    <h2 class="title">Compensating Blessings</h2>
+                    <div class="year">2026-A</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2026/04/27causse?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Apr, 2026)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">The Lord Is with Us: Fear Them Not | Come, Follow Me 2026</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=C54CAwcJkbY">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - May 2026 (Video Recording: [00:00:00-00:15:23])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Lessons from a Ten Dollar Bill | Jesus Christ Turns Ordinary Things Into Extraordinary Lessons</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=lhkqS_CIlJM">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - May 2026 (Video Recording: [00:00:00-00:15:23])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">A $10 Bill, a Lesson, and a Life-Changing Experience in Paris</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=YtVxrsTm21Y">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - May 2026 (Video Recording: [00:00:00-00:01:59])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">This Is a Day of Joy and Gladness</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=HK_Hmh6H-4k">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jun 2026 (Video Recording: [00:00:00-00:15:23])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Love All; Love Each</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=nCOz_q3HXnw">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jun 2026 (Video Recording: [00:00:00-00:00:40])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Seek to Develop Your Talents</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=EeXu3MYg7sM">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jun 2026 (Video Recording: [00:00:00-00:02:57])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Truths Unique to The Church of Jesus Christ of Latter-day Saints</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=8HfHiM4o-p0">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Jul 2026 (Video Recording: [00:00:00-00:03:00])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Our Personal Relationship with God</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=CpId1wW0nq8">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Aug 2026 (Video Recording: [00:00:00-00:02:43])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">We Can Speak to a Loving Heavenly Father</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=FbDurh09_74">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Aug 2026 (Video Recording: [00:00:00-00:02:38])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Making Crêpes with New Friends</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=Is2NnqMydV0">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Sep 2026 (Video Recording: [00:00:00-00:00:48])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">The Role of Jesus Christ and of His Atonement in the Redemption of Mankind</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=jILZgu1Hk0g">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Sep 2026 (Video Recording: [00:00:00-00:03:57])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile gcldsorg" data-calling="apostle" data-type="general-conference">
+                    <h2 class="title">The Gift of Testimony</h2>
+                    <div class="year">2026-O</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.churchofjesuschrist.org/study/general-conference/2026/10/14causse?lang=eng">ChurchofJesusChrist.org</a>
+                    </div>
+                    <div class="teaching-type">Sermon - General Conference (Oct, 2026)</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">God's Plan of Salvation and Exaltation</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=pfIWyL9DClA">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Oct 2026 (Video Recording: [00:00:00-00:02:51])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">The Plan of Salvation is a Gift</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=AZvjYfi1MxI">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Oct 2026 (Video Recording: [00:00:00-00:02:51])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">Five Principles For Sustainable Growth</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=8bNCcoZIBh4">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Oct 2026 (Video Recording: [00:00:00-00:05:11])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+                <div class="teaching-tile youtube" data-calling="apostle" data-type="youtube-videos">
+                    <h2 class="title">This Eternal Truth Crossed My Mind When I Was Held Hostage</h2>
+                    <div class="year">2026</div>
+                    <div class="calling">Quorum of the Twelve</div>
+                    <div class="sources">
+                        <a href="https://www.youtube.com/watch?v=bYAf3QSmYgo">YouTube</a>
+                    </div>
+                    <div class="teaching-type">YouTube Video - Nov 2026 (Video Recording: [00:00:00-00:02:54])</div>
+                    <div class="topics">
+                        <strong>Topics</strong>
+                    </div>
+                    <div class="scripture-references">
+                        <strong>Scripture References</strong>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="teachings-right" aria-label="More teachings">
+
+            </section>
+
+        </main>
+
+        <script>
+        // No portrait added yet: show an initials placeholder instead of a broken image.
+        document.querySelectorAll(".portrait img").forEach(img => {
+            function ph() {
+                if (img.dataset.placeholder) return;
+                img.dataset.placeholder = "1";
+                const w = img.alt.trim().split(/\s+/);
+                const initials = (w[0].charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase();
+                const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250">' +
+                    '<rect width="200" height="250" fill="#8a8f98"/>' +
+                    '<text x="100" y="140" font-family="Georgia,serif" font-size="56" fill="#ffffff" ' +
+                    'text-anchor="middle">' + initials + '</text></svg>';
+                img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+            }
+            img.addEventListener("error", ph);
+            if (img.complete && img.naturalWidth === 0) ph();
+        });
+        </script>
+        <script src="../../javascript/prophet-page.js"></script>
+    </body>
+</html>
