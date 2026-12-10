@@ -80,7 +80,8 @@ th a, td a { color: #7ab8f5; }
 .wasp               { --accent: #84b7e0; }
 .chc                { --accent: #8497b3; }
 .misc               { --accent: #4c78b5; }
-.gcldsorg           { --accent: #5fa0d6; }
+.gcldsorg           { --accent: #aeff00; }
+.youtube             { --accent: #ff0000; }
 .byu-speeches       { --accent: #ffffff; }
 .byu-speeches       a { --accent: #0c00f8; }
 .first-presidency   { --accent: #6c9bd6; }
