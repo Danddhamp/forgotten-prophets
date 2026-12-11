@@ -1,0 +1,22 @@
+{
+  "name": "The Forgotten Prophets",
+  "short_name": "Forgotten Prophets",
+  "description": "A digital archive of the prophets of the latter days.",
+  "start_url": "/forgotten-prophets/",
+  "scope": "/forgotten-prophets/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#002E5D",
+  "icons": [
+  {
+    "src": "icons/icon-192.jpg",
+    "sizes": "192x192",
+    "type": "image/jpeg"
+  },
+  {
+    "src": "icons/icon-512.jpg",
+    "sizes": "512x512",
+    "type": "image/jpeg"
+  }
+]
+}
