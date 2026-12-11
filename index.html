@@ -5,6 +5,8 @@
 <title>PotFoT</title>
 <base href="" target="_blank">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="manifest" href="/forgotten-prophets/manifest.json">
+<meta name="theme-color" content="#002E5D">
 <link href="media/images/favicon/favicon.png" rel="icon" type="image/png"/>
 <link rel="stylesheet" href="scripts/style.css">
 <style>
@@ -42,7 +44,9 @@
      ===================================================== -->
     <nav>
 <h2><a href="book-collection.html">Book Collection</a></h2>
+<h2><a href="scripts/!ultimate-timeline.html">Ultimate Timeline</a></h2>
 <h2><a href="scripts/prophets/!prophet-guide.html" target="_self">Reference Guide</a></h2>
+<h2><a href="scripts/image-gallery.html">Image Gallery</a></h2>
 <h2><a href="scripts/abbreviation-guide.html">Abbreviation Guide</a></h2>
 <h2><a href="scripts/topics.html" target="_self">Topics</a></h2>
 <h2><a href="scripts/sermons.html">Sermons</a></h2>
@@ -407,7 +411,7 @@
 </p>
 </div>
 <hr/>
-<h2><a href="scripts/image-gallery.html">Gallery</a></h2>
+
 <hr/>
 <section id="quotes">
 <p class="quote">
@@ -711,5 +715,14 @@
       });
     });
     </script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/forgotten-prophets/service-worker.js"
+    );
+  });
+}
+</script>
 </body>
 </html>
