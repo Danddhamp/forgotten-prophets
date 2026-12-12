@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "forgotten-prophets-v1";
+const CACHE_NAME = "forgotten-prophets-v2";
 
 const CORE_FILES = [
   "/forgotten-prophets/",
