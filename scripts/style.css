@@ -1,37 +1,43 @@
 /* =====================================================
-   Blue palette restyle
+   Deep-teal + amber restyle
    - Boxes removed: entries are open, bulleted list items
-   - Source-type color coding kept, now as shades of blue
-     applied to the bullet, title and links
+   - Source-type color coding kept (bullet, title, links)
+   - New: sans-serif headings/UI over a Charter-style reading
+     serif, amber accent for years and active tab, and soft
+     hover/transition polish (see the block at the bottom)
    ===================================================== */
 
 :root {
-    --bg: #101a2b;          /* deep navy */
-    --ink: #d9e4f2;         /* pale ice */
-    --muted: #8fa6c4;       /* slate blue */
-    --rule: #263a56;        /* dark steel seam */
-    --panel: #16233a;       /* only used for table cells + inputs */
-    --accent: #7fa8d9;      /* default bullet/link color (sky) */
+    --bg: #0e1a22;          /* deep ink-teal */
+    --ink: #dce8e8;         /* pale mist */
+    --muted: #8ba7ad;       /* sea-glass grey */
+    --rule: #24414c;        /* dark teal seam */
+    --panel: #142631;       /* only used for table cells + inputs */
+    --accent: #6fb7c4;      /* default bullet/link color (lagoon) */
+    --warm: #e8b45a;        /* amber: years, active tab, highlights */
+    --font-body: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --font-ui: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
 }
 
 body {
     text-align: center;
     background-color: var(--bg);
     color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    line-height: 1.5;
+    font-family: var(--font-body);
+    line-height: 1.55;
 }
 
-a { color: #7ab8f5; }
-a:hover { color: #a8d2fb; }
+a { color: #5fd3c0; }
+a:hover { color: #9be8da; }
 
 h1 {
+    font-family: var(--font-ui);
     font-size: 70px;
     margin-bottom: 0;
-    color: #eaf2fc;
+    color: #f3faf9;
 }
-h2 { font-size: 40px; }
-h3 { color: var(--muted); font-weight: normal; margin: 4px 0; }
+h2 { font-family: var(--font-ui); font-size: 40px; }
+h3 { font-family: var(--font-ui); color: var(--muted); font-weight: normal; margin: 4px 0; }
 
 img {
     width: 200px;
@@ -50,52 +56,52 @@ th, td {
     color: var(--ink);
     padding: 6px 10px;
 }
-th a, td a { color: #7ab8f5; }
+th a, td a { color: #5fd3c0; }
 
 /* ---------- Source-type color coding ----------
    These classes now only set --accent (bullet, title, links).
    Backgrounds are no longer filled, so nothing looks like a box. */
 
-.collections        { --accent: #d9f1f0; }
-.gc                 { --accent: #4f93eb; }
-.apostle            { --accent: #5a7fd6; }
-.president          { --accent: #8ec5f5; }  /* sky blue */
-.hc                 { --accent: #7d9de0; }
-.ems                { --accent: #de62c5; }
-.timeseason         { --accent: #cde650; }
-.standardworks      { --accent: #12bde8; }
-.dezweek            { --accent: #ec3b32; }
-.impera             { --accent: #c70606; }
-.mesadvo            { --accent: #27f461; }
-.jod                { --accent: #FFD700; }
-.e-journal            { --accent: #92eaf0; }
-.hymn               { --accent: #7851A9; }
-.book               { --accent: #8b65f5; }
-.the-seer           { --accent: #a322df; }
-.frontier-guardian  { --accent: #4a86c7; }
-.the-contributer    { --accent: #3f6fa8; }
-.the-peoples-organ  { --accent: #9fb4cf; }
-.gospel-light       { --accent: #6bb0e8; }
-.louisluminary      { --accent: #3a5f94; }
-.wasp               { --accent: #84b7e0; }
-.chc                { --accent: #8497b3; }
-.misc               { --accent: #4c78b5; }
-.gcldsorg           { --accent: #aeff00; }
-.youtube             { --accent: #ff0000; }
-.byu-speeches       { --accent: #ffffff; }
-.byu-speeches       a { --accent: #0c00f8; }
-.first-presidency   { --accent: #6c9bd6; }
-.otherprophet       { --accent: #7aa3c9; }
-.epistle-background { --accent: #5689bd; }
-.biography          { --accent: #7fa8d9; }
+.collections        { --accent: #cfe8e4; }
+.gc                 { --accent: #6fa8e8; }
+.apostle            { --accent: #8a9ff0; }
+.president          { --accent: #8fd0f0; }  /* sky blue */
+.hc                 { --accent: #9db4ec; }
+.ems                { --accent: #e58cc4; }
+.timeseason         { --accent: #d4d98a; }
+.standardworks      { --accent: #4fc6dc; }
+.dezweek            { --accent: #f0a07a; }
+.impera             { --accent: #c9707e; }
+.mesadvo            { --accent: #6fd68f; }
+.jod                { --accent: #e8b45a; }
+.e-journal            { --accent: #8fdde0; }
+.hymn               { --accent: #a98bd6; }
+.book               { --accent: #b39af0; }
+.the-seer           { --accent: #c283e0; }
+.frontier-guardian  { --accent: #5b9ec9; }
+.the-contributer    { --accent: #5a8fb5; }
+.the-peoples-organ  { --accent: #a5bfc6; }
+.gospel-light       { --accent: #7cc0dc; }
+.louisluminary      { --accent: #5683a0; }
+.wasp               { --accent: #8cc3d8; }
+.chc                { --accent: #93a9b0; }
+.misc               { --accent: #6a95aa; }
+.gcldsorg           { --accent: #a6d36b; }
+.youtube             { --accent: #ee6b5e; }
+.byu-speeches       { --accent: #f0e6d2; }
+.byu-speeches       a { --accent: #8ab4f8; }
+.first-presidency   { --accent: #7aa9d8; }
+.otherprophet       { --accent: #7fb0c8; }
+.epistle-background { --accent: #6a9fb8; }
+.biography          { --accent: #6fb7c4; }
 
 /* Combined classes (e.g. apostle + byu-speeches) share one tone */
 .apostle.byu-speeches,
 .first-presidency.byu-speeches,
-.president.byu-speeches { --accent: #94b6e3; }
+.president.byu-speeches { --accent: #a9c4e8; }
 
 .funfact {
-    color: #eaf2fc;
+    color: #f3faf9;
     font-size: larger;
 }
 
@@ -244,9 +250,9 @@ th a, td a { color: #7ab8f5; }
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background-color: #2f5a94;
-    color: #eaf2fc;
-    border: 1px solid #7fa8d9;
+    background-color: #1f5560;
+    color: #f3faf9;
+    border: 1px solid #6fb7c4;
     font-size: 24px;
     cursor: pointer;
 }
@@ -267,7 +273,7 @@ th a, td a { color: #7ab8f5; }
     background: transparent;
     color: var(--ink);
     border: none;
-    border-bottom: 2px solid #4f739f;
+    border-bottom: 2px solid #3f7480;
     border-radius: 0;
 }
 .filters select option { background: var(--bg); color: var(--ink); }
@@ -275,7 +281,7 @@ th a, td a { color: #7ab8f5; }
 .filters select:focus,
 .filters input:focus {
     outline: none;
-    border-bottom-color: #7ab8f5;
+    border-bottom-color: #5fd3c0;
 }
 
 /* ---------- Prophet page layout ---------- */
@@ -313,13 +319,13 @@ th a, td a { color: #7ab8f5; }
 }
 .biography-column h2 {
     margin: 0 0 15px;
-    color: #eaf2fc;
+    color: #f3faf9;
 }
 .biography-column hr {
     border: none;
     border-top: 1px solid var(--rule);
 }
-.biography-column a { color: #7ab8f5; }
+.biography-column a { color: #5fd3c0; }
 
 @media (max-width: 1000px) {
     .page-layout {
@@ -373,8 +379,8 @@ th a, td a { color: #7ab8f5; }
 .view-tabs button:hover { color: var(--ink); }
 .view-tabs button[aria-selected="true"] {
     background: transparent;
-    color: #eaf2fc;
-    border-bottom-color: #7ab8f5;
+    color: #f3faf9;
+    border-bottom-color: #5fd3c0;
 }
 
 /* Biography only: single centered column */
@@ -414,9 +420,9 @@ th a, td a { color: #7ab8f5; }
    ===================================================================== */
 
 .prophet-page {
-    --ink-strong: #f2f7fd;
-    --field: #4f739f;       /* underline on inputs */
-    --link: #7ab8f5;        /* sky blue */
+    --ink-strong: #f6fcfb;
+    --field: #3f7480;       /* underline on inputs */
+    --link: #5fd3c0;        /* sky blue */
 }
 .prophet-page *,
 .prophet-page *::before,
@@ -430,7 +436,7 @@ body.prophet-page {
     line-height: 1.5;
 }
 .prophet-page a { text-underline-offset: 3px; }
-.prophet-page a:hover { color: #a8d2fb; }
+.prophet-page a:hover { color: #9be8da; }
 .prophet-page :focus-visible {
     outline: 2px solid var(--link);
     outline-offset: 3px;
@@ -468,7 +474,7 @@ body.prophet-page {
     width: 200px;
     height: auto;
     padding: 6px;
-    background: #182741;
+    background: #13242e;
     border: 1px solid var(--rule);
     border-radius: 0;
 }
@@ -531,7 +537,7 @@ body.prophet-page {
 .prophet-page .view-tabs button[aria-selected="true"] {
     background: transparent;
     color: var(--ink-strong);
-    border-bottom-color: var(--link);
+    border-bottom-color: var(--warm);
 }
 
 /* ---------- Page body ---------- */
@@ -667,7 +673,9 @@ body.prophet-page {
     line-height: 1.3;
     text-align: right;
     font-variant-numeric: tabular-nums;
-    color: var(--ink-strong);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--warm);
 }
 .prophet-page .teaching-tile .title {
     order: 1;
@@ -804,8 +812,8 @@ body.prophet-page {
 .prophet-page .page-layout[data-view="books"] .teachings-right { display: none; }
 
 .prophet-page .book-shelves {
-    --wood: #34506f;
-    --wood-dark: #1f3047;
+    --wood: #2f5460;
+    --wood-dark: #1b303a;
     --gold: #d6b25e;
     --page-text: #e6eef9;
     text-align: left;
@@ -939,4 +947,101 @@ body.prophet-page {
 }
 .calling + .featured {
     margin-top: -10px;
+}
+
+/* =====================================================
+   Polish layer (typography + motion)
+   Safe to delete as a block if you want the plain version.
+   ===================================================== */
+
+html { scroll-behavior: smooth; }
+::selection { background: rgba(232, 180, 90, .32); color: var(--ink-strong, #f6fcfb); }
+
+/* Sans-serif for all the "interface" text, serif stays for reading */
+.view-tabs button,
+.filters input,
+.filters select,
+#backToTop,
+#timelineButton,
+.prophet-page .top-links,
+.prophet-page .lifespan,
+.prophet-page .offices,
+.prophet-page .sources-heading,
+.prophet-page #teachingCount,
+.prophet-page .teaching-tile .title,
+.prophet-page .teaching-tile .sources,
+.prophet-page .teaching-tile .teaching-type,
+.prophet-page .biography-column h2,
+.prophet-page h2.section-heading,
+.teaching-tile h2 {
+    font-family: var(--font-ui);
+}
+
+/* Tabs: small caps-style labels */
+.view-tabs button,
+.prophet-page .view-tabs button {
+    font-size: .85rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    transition: color .2s ease, border-color .2s ease;
+}
+.prophet-page .view-tabs {
+    background: rgba(14, 26, 34, .92);
+    backdrop-filter: blur(6px);
+}
+
+/* Calmer reading: slightly looser leading for bio + sermons */
+.prophet-page .bio-text { line-height: 1.85; letter-spacing: .005em; }
+.prophet-page .bio-text p:first-child::first-line { font-variant: small-caps; letter-spacing: .04em; }
+
+/* Soft link motion */
+a { transition: color .15s ease; }
+.sources a,
+.other-source a { text-decoration: none; transition: color .15s ease; }
+.prophet-page a { text-decoration-thickness: 1px; }
+
+/* Entry bullets / timeline dots react on hover */
+.teaching-tile::before,
+.prophet-page .teaching-tile::before {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.teaching-tile:hover::before {
+    transform: scale(1.25);
+    box-shadow: 0 0 10px var(--accent);
+}
+.prophet-page .teaching-tile:hover::before {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 12px var(--accent);
+}
+.prophet-page .teaching-tile { transition: border-color .2s ease; }
+.prophet-page .teaching-tile:hover { border-left-color: var(--accent); }
+
+/* Portraits: softer corners + depth */
+.prophet-page .prophet-header img {
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+}
+
+/* Inputs: subtle glow instead of a harsh jump */
+.filters input,
+.filters select,
+.prophet-page .filters input,
+.prophet-page .filters select {
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.prophet-page .filters input:focus,
+.prophet-page .filters select:focus {
+    box-shadow: 0 6px 12px -8px var(--link);
+}
+
+/* Back-to-top */
+#backToTop {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+    transition: transform .2s ease, background-color .2s ease;
+}
+#backToTop:hover { background-color: #2a7480; transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
 }
